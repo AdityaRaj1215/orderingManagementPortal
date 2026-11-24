@@ -26,14 +26,7 @@ CREATE TABLE plan_prices (
 CREATE INDEX idx_plan_prices_plan_id ON plan_prices(plan_id);
 
 
-ALTER TABLE plans RENAME TO products;
 
-ALTER TABLE products RENAME COLUMN name TO name;
-
-ALTER TABLE plan_prices RENAME TO product_prices;
-
-ALTER TABLE product_prices
-    RENAME COLUMN plan_id TO product_id;
 
 
 ALTER TABLE products
