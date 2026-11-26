@@ -19,7 +19,7 @@ public class PlanService {
     }
 
     @Transactional
-    public PlanResponse create(CreatePlanRequest request) {
+    public CreateProductPriceRequest create(CreateProductRequest request) {
         if (planRepository.findByCode(request.code()).isPresent()) {
             throw new IllegalArgumentException("A plan with this code already exists");
         }
@@ -38,7 +38,7 @@ public class PlanService {
     }
 
     @Transactional(readOnly = true)
-    public PlanResponse get(UUID id) {
+    public CreateProductPriceRequest get(UUID id) {
         Plan plan = planRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Plan not found: " + id));
         PlanPrice price = priceRepository.findByPlanIdOrderByVersionDesc(id).stream()
@@ -47,8 +47,8 @@ public class PlanService {
         return toResponse(plan, price);
     }
 
-    private PlanResponse toResponse(Plan plan, PlanPrice price) {
-        return new PlanResponse(plan.getId(), plan.getCode(), plan.getName(),
+    private CreateProductPriceRequest toResponse(Plan plan, PlanPrice price) {
+        return new CreateProductPriceRequest(plan.getId(), plan.getCode(), plan.getName(),
                 plan.getDescription(), plan.getStatus().name(), price.getId(),
                 price.getVersion(), price.getAmount(), price.getCurrency(),
                 price.getBillingInterval().name());

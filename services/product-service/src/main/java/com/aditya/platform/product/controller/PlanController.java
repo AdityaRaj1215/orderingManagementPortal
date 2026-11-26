@@ -16,12 +16,12 @@ public class PlanController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public PlanResponse create(@Valid @RequestBody CreatePlanRequest request) {
+    public CreateProductPriceRequest create(@Valid @RequestBody CreateProductRequest request) {
         return planService.create(request);
     }
 
     @GetMapping("/{id}")
-    public PlanResponse get(@PathVariable UUID id) {
+    public CreateProductPriceRequest get(@PathVariable UUID id) {
         return planService.get(id);
     }
 }

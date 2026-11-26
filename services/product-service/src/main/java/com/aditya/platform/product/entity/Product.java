@@ -55,4 +55,7 @@ public class Product {
     public Instant getCreatedAt() {
         return createdAt;
     }
+    public void setStatus(ProductStatus status) {
+        this.status = status;
+    }
 }
